@@ -52,6 +52,8 @@
   .btn{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;text-decoration:none;
        padding:6px 10px;border-radius:8px;background:#e8eef5;color:var(--navy)}
   .btn.go{background:var(--navy);color:#fff}
+  .btn.app{background:#0039a6;color:#fff}
+  .drive .btns{margin-top:6px}
   .chk{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid #cbd5e1;background:#fff;cursor:pointer;
        display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;margin-top:2px}
   .card.done{opacity:.55}
@@ -104,6 +106,16 @@
 const nav  = q => 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(q);
 const map  = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
 const tel  = n => 'tel:' + n.replace(/[^0-9+]/g,'');
+// Open an installed Android app; if it can't be opened, fall back to its Play Store page.
+const APPS = {
+  tt:  {pkg:'com.mta.mobileapp', label:'TrainTime', icon:'🚆'},  // LIRR tickets & times
+  mta: {pkg:'info.mta.mymta',    label:'MTA app',   icon:'🚇'}   // subway arrivals & status
+};
+const play = pkg => 'https://play.google.com/store/apps/details?id=' + pkg;
+const appLink = k => { const a = APPS[k];
+  return 'intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=' + a.pkg +
+         ';S.browser_fallback_url=' + encodeURIComponent(play(a.pkg)) + ';end'; };
+const appBtns = list => (list||[]).map(k => `<a class="btn app" href="${appLink(k)}">${APPS[k].icon} Open ${APPS[k].label}</a>`).join('');
 
 // ---------- trip data ----------
 // Stop fields: time, icon, title, sub, notes[], warn, tip, nav (address for directions), map (search), tel, url, urlLabel
@@ -191,11 +203,11 @@ const DAYS = [
   items:[
     {tip:'Buy LIRR tickets in the <b>TrainTime</b> app (off-peak is cheaper). On the subway, just tap your phone or card at the turnstile (OMNY).'},
     {icon:'🚆', title:'Getting there', sub:'LIRR Long Beach → Penn Station, then A/C/E downtown to West 4th St–Washington Sq',
-      nav:'Long Beach LIRR Station, Long Beach, NY', url:'https://www.mta.info/traintime', urlLabel:'TrainTime'},
+      apps:['tt','mta'], nav:'Long Beach LIRR Station, Long Beach, NY'},
     {time:'Stop 1 · morning', icon:'🏛️', title:'Greenwich Village & SoHo', sub:'Washington Square Arch & Christmas tree',
       notes:['Coffee/pastry: Caffe Reggio, La Cabra, Felix Roasting Co.','Slice: Joe’s Pizza or Bleecker Street Pizza','Then wander SoHo & Nolita’s decorated streets'],
       map:'Washington Square Arch, New York, NY'},
-    {drive:'<b>Subway north:</b> B, D, F or M from Broadway–Lafayette St → 42 St–Bryant Park'},
+    {drive:'<b>Subway north:</b> B, D, F or M from Broadway–Lafayette St → 42 St–Bryant Park', apps:['mta']},
     {time:'Stop 2', icon:'⛸️', title:'Bryant Park Winter Village + NY Public Library', sub:'Holiday Shops Mon–Fri 11 AM – 8 PM',
       notes:['NYPL main branch (42nd & Fifth): Astor Hall tree and the Rose Main Reading Room','Optional: walk down to 34th St for the Macy’s Herald Square windows'],
       map:'Bryant Park Winter Village, New York, NY'},
@@ -208,7 +220,7 @@ const DAYS = [
     {time:'Stop 5', icon:'🚉', title:'Grand Central Holiday Fair', sub:'Vanderbilt Hall · 42nd St & Park Ave · runs through Dec 24',
       notes:['Indoor craft fair; snacks in the Dining Concourse downstairs'],
       tip:'Heading home: you can catch the LIRR right here from <b>Grand Central Madison</b> (change at Jamaica for Long Beach) instead of walking back to Penn.',
-      map:'Grand Central Terminal, 89 E 42nd St, New York, NY'}
+      apps:['tt'], map:'Grand Central Terminal, 89 E 42nd St, New York, NY'}
   ]
 },
 {
@@ -216,11 +228,11 @@ const DAYS = [
   title:'Manhattan Day 2: Hudson Yards, Central Park & Upper West Side',
   meta:'All walk-up · LIRR in, subway around',
   items:[
-    {icon:'🚆', title:'Getting there', sub:'LIRR Long Beach → Penn Station', nav:'Long Beach LIRR Station, Long Beach, NY', url:'https://www.mta.info/traintime', urlLabel:'TrainTime'},
+    {icon:'🚆', title:'Getting there', sub:'LIRR Long Beach → Penn Station', apps:['tt'], nav:'Long Beach LIRR Station, Long Beach, NY'},
     {time:'Stop 1', icon:'💡', title:'Hudson Yards & The High Line', sub:'10-min walk west from Penn along 33rd St',
       notes:['Shine Bright light installation (2 million lights, through Jan 7)','Stroll the northern section of the High Line'],
       map:'The Shops at Hudson Yards, New York, NY'},
-    {drive:'<b>Subway:</b> A, C or 1 from 34 St–Penn Station → 59 St–Columbus Circle'},
+    {drive:'<b>Subway:</b> A, C or 1 from 34 St–Penn Station → 59 St–Columbus Circle', apps:['mta']},
     {time:'Stop 2', icon:'🎁', title:'Columbus Circle Holiday Market', sub:'Southwest corner of Central Park',
       warn:'2026 dates weren’t posted when I checked. In past years it ran about Dec 2–31, so it should be open, but it’s worth a quick check.',
       map:'Columbus Circle Holiday Market, New York, NY'},
@@ -233,7 +245,7 @@ const DAYS = [
     {time:'Evening finale', icon:'🌮', title:'Birria-Landia taco truck', sub:'Broadway & W 72nd St · beef birria tacos, mulitas, consomé',
       warn:'Gemini placed the truck at Amsterdam & W 70th, opening at 4 PM. Local coverage puts the UWS truck at Broadway & W 72nd, 5 PM – 1 AM. Check @birrialandia on Instagram before you walk over.',
       notes:['Then take the 1, 2 or 3 from 72nd St straight down to Penn Station'],
-      map:'Birria-Landia, Broadway & W 72nd St, New York, NY', url:'https://www.instagram.com/birrialandia/', urlLabel:'Instagram'}
+      apps:['mta','tt'], map:'Birria-Landia, Broadway & W 72nd St, New York, NY', url:'https://www.instagram.com/birrialandia/', urlLabel:'Instagram'}
   ]
 },
 {
@@ -263,7 +275,7 @@ const done = JSON.parse(localStorage.getItem('nyTripDone') || '{}');
 function saveDone(){ try{localStorage.setItem('nyTripDone', JSON.stringify(done));}catch(e){} }
 
 function buttons(it){
-  let b = '';
+  let b = appBtns(it.apps);
   if(it.nav) b += `<a class="btn go" href="${nav(it.nav)}" target="_blank" rel="noopener">🧭 Navigate</a>`;
   if(it.map) b += `<a class="btn" href="${map(it.map)}" target="_blank" rel="noopener">📍 Map</a>`;
   if(it.tel) b += `<a class="btn" href="${tel(it.tel)}">📞 ${it.tel}</a>`;
@@ -273,7 +285,7 @@ function buttons(it){
 
 function renderItem(it, key){
   if(it.section) return `<div class="sect">${it.section}</div>`;
-  if(it.drive)   return `<div class="drive"><span>🛣️</span><span>${it.drive}</span></div>`;
+  if(it.drive)   return `<div class="drive"><span>${it.apps?'🚇':'🛣️'}</span><span>${it.drive}${it.apps?`<div class="btns">${appBtns(it.apps)}</div>`:''}</span></div>`;
   if(it.tip && !it.title)  return `<div class="callout tip">💡 ${it.tip}</div>`;
   const isDone = !!done[key];
   return `<div class="card ${isDone?'done':''}" id="c-${key}">
@@ -311,7 +323,8 @@ function renderInfo(){
   <div class="sect">Quick-launch apps & links</div>
   <div class="grid">
     ${tile('https://hilton.app.link','🏨','Hilton Honors','Kutztown digital key')}
-    ${tile('https://www.mta.info/traintime','🚆','LIRR TrainTime','Tickets & schedules')}
+    ${tile(appLink('tt'),'🚆','TrainTime app','LIRR tickets & times',false)}
+    ${tile(appLink('mta'),'🚇','MTA app','Subway arrivals & status',false)}
     ${tile('https://omny.info','💳','OMNY','Tap-to-ride subway')}
     ${tile('https://www.mta.info/maps','🗺️','Subway map','MTA maps')}
     ${tile('https://www.magicoflights.com','✨','Magic of Lights','Jones Beach tickets')}

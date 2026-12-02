@@ -110,12 +110,12 @@ const tel  = n => 'tel:' + n.replace(/[^0-9+]/g,'');
 // (traintime.mta.info -> TrainTime, app.mta.info -> MTA app). If Android can't
 // hand the link to the app, Chrome falls back to the app's Play Store page.
 const APPS = {
-  tt:  {pkg:'com.mta.mobileapp', host:'traintime.mta.info', label:'TrainTime', icon:'🚆'},  // LIRR tickets & times
-  mta: {pkg:'info.mta.mymta',    host:'app.mta.info',       label:'MTA app',   icon:'🚇'}   // subway arrivals & status
+  tt:  {pkg:'com.mta.mobileapp', host:'traintime.mta.info/trip', label:'TrainTime', icon:'🚆'},  // app only claims /trip links  // LIRR tickets & times
+  mta: {pkg:'info.mta.mymta',    host:'app.mta.info/',      label:'MTA app',   icon:'🚇'}   // subway arrivals & status
 };
 const play = pkg => 'https://play.google.com/store/apps/details?id=' + pkg;
 const appLink = k => { const a = APPS[k];
-  return 'intent://' + a.host + '/#Intent;scheme=https;package=' + a.pkg +
+  return 'intent://' + a.host + '#Intent;scheme=https;package=' + a.pkg +
          ';S.browser_fallback_url=' + encodeURIComponent(play(a.pkg)) + ';end'; };
 const appBtns = list => (list||[]).map(k => `<a class="btn app" href="${appLink(k)}">${APPS[k].icon} Open ${APPS[k].label}</a>`).join('');
 

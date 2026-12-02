@@ -1,6 +1,6 @@
 // Network-first service worker: always tries for the latest version,
 // falls back to the cached copy when there's no signal (e.g., in the subway).
-const CACHE = 'ny-trip-v5';
+const CACHE = 'ny-trip-v6';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

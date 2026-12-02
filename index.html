@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>NY Holiday Trip 🗽 | Dec 5–10</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f2a44">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root{
+    --navy:#0f2a44; --navy2:#1c3d5e; --red:#b42318; --gold:#d97706;
+    --bg:#f1f5f9; --card:#fff; --ink:#1e293b; --muted:#64748b; --line:#e2e8f0;
+    --warn-bg:#fffbeb; --warn-bd:#f59e0b; --warn-ink:#78350f;
+    --tip-bg:#eff6ff; --tip-bd:#3b82f6; --tip-ink:#1e3a8a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);
+       -webkit-tap-highlight-color:transparent;padding-bottom:40px;font-size:15px;line-height:1.4}
+  a{color:inherit}
+  header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 6px rgba(0,0,0,.2);
+         padding:14px 14px 10px;padding-top:calc(14px + env(safe-area-inset-top))}
+  .wrap{max-width:520px;margin:0 auto}
+  .hrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  h1{font-size:19px;margin:0;letter-spacing:-.2px}
+  .hsub{font-size:12px;color:#bcd0e6;margin-top:2px}
+  .countdown{font-size:11px;background:var(--red);padding:5px 9px;border-radius:999px;white-space:nowrap;font-weight:600}
+  nav{display:flex;gap:6px;overflow-x:auto;margin-top:12px;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav button{border:0;border-radius:999px;padding:8px 12px;font-size:12.5px;font-weight:600;white-space:nowrap;
+             background:rgba(255,255,255,.12);color:#dbe7f3;cursor:pointer}
+  nav button.on{background:#fff;color:var(--navy)}
+  nav button .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-left:5px;vertical-align:middle}
+  main{padding:14px}
+  .dayhead{margin:2px 2px 12px}
+  .dayhead h2{font-size:17px;margin:0}
+  .dayhead .meta{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 12px 12px;margin-bottom:10px;
+        box-shadow:0 1px 2px rgba(15,42,68,.05)}
+  .stop{display:flex;gap:10px}
+  .ico{font-size:20px;line-height:1;width:28px;text-align:center;flex:none;padding-top:2px}
+  .body{flex:1;min-width:0}
+  .time{font-size:11.5px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.3px}
+  .title{font-weight:700;font-size:15px;margin-top:1px}
+  .sub{font-size:13px;color:var(--muted);margin-top:2px}
+  .notes{margin:6px 0 0;padding-left:17px;font-size:13px;color:#334155}
+  .notes li{margin:2px 0}
+  .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .btn{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;text-decoration:none;
+       padding:6px 10px;border-radius:8px;background:#e8eef5;color:var(--navy)}
+  .btn.go{background:var(--navy);color:#fff}
+  .chk{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid #cbd5e1;background:#fff;cursor:pointer;
+       display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;margin-top:2px}
+  .card.done{opacity:.55}
+  .card.done .chk{background:#16a34a;border-color:#16a34a}
+  .drive{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:#475569;padding:2px 12px 12px 14px;
+         border-left:3px dashed #cbd5e1;margin:-4px 0 10px 24px}
+  .drive b{color:var(--ink)}
+  .callout{border-left:4px solid;border-radius:0 10px 10px 0;padding:9px 11px;font-size:13px;margin:6px 0 10px}
+  .callout.warn{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn-ink)}
+  .callout.tip{background:var(--tip-bg);border-color:var(--tip-bd);color:var(--tip-ink)}
+  .card .callout{margin:8px 0 0}
+  .sect{font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin:16px 2px 8px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-decoration:none;display:flex;gap:8px;align-items:center}
+  .tile .t1{font-weight:700;font-size:13px}
+  .tile .t2{font-size:11px;color:var(--muted)}
+  .kv{font-size:13px}
+  .kv div{padding:7px 0;border-bottom:1px solid var(--line)}
+  .kv div:last-child{border-bottom:0}
+  .kv b{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  .hidden{display:none}
+  footer{text-align:center;font-size:11px;color:var(--muted);padding:10px}
+  .reset{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:11px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="hrow">
+      <div>
+        <h1>New York Holiday Trip 🗽🎄</h1>
+        <div class="hsub">Dec 5–10 · Huntersville → Long Beach, NY · Chrysler Pacifica</div>
+      </div>
+      <div class="countdown" id="countdown"></div>
+    </div>
+    <nav id="tabs"></nav>
+  </div>
+</header>
+
+<main class="wrap" id="main"></main>
+
+<footer class="wrap">
+  Tap ☐ to check off stops (saved on this phone).<br>
+  <button class="reset" onclick="resetChecks()">Clear all check-offs</button>
+</footer>
+
+<script>
+// ---------- helpers ----------
+const nav  = q => 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(q);
+const map  = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+const tel  = n => 'tel:' + n.replace(/[^0-9+]/g,'');
+
+// ---------- trip data ----------
+// Stop fields: time, icon, title, sub, notes[], warn, tip, nav (address for directions), map (search), tel, url, urlLabel
+const DAYS = [
+{
+  id:'d1', date:'2026-12-05', tab:'Sat 12/5',
+  title:'Huntersville, NC → Kutztown, PA',
+  meta:'~557 miles · ~8 hr 45 min driving',
+  items:[
+    {time:'9:00 – 9:30 AM', icon:'🚐', title:'Depart Huntersville', sub:'Full tank · I-77 North → I-81 North'},
+    {drive:'~4 hr 15 min on I-77 N / I-81 N'},
+    {time:'1:30 – 2:15 PM', icon:'⛽', title:"Buc-ee's — Refuel #1 & stretch", sub:"6500 Buc-ee's Blvd, Mount Crawford, VA · I-81 Exit 240",
+      notes:['Open 24/7'], nav:"6500 Buc-ee's Blvd, Mount Crawford, VA 22841"},
+    {drive:'<b>2:15 – 2:45 PM</b> · I-81 N → PA-283 E → US-30 E (~3 hr 15–30 min)'},
+    {time:'6:00 – 6:30 PM', icon:'🛍️', title:"Arrive Miller's Smorgasbord", sub:'2811 Lincoln Hwy E, Ronks, PA',
+      notes:['Browse the Locally Made Food Shop and Anna’s Gifts & Sundries before dinner'],
+      nav:"Miller's Smorgasbord, 2811 Lincoln Hwy E, Ronks, PA 17572"},
+    {time:'7:00 – 8:00 PM', icon:'🍽️', title:"Dinner at Miller's — reservation confirmed", sub:'Saturday buffet runs until 8:00 PM',
+      warn:"8:00 PM is closing time, so 7:00 is effectively the last good seating. If traffic puts you behind, call ahead.",
+      tel:'717-687-6621', url:'https://www.millerssmorgasbord.com/information', urlLabel:'Hours'},
+    {drive:'<b>8:00 – 8:15 PM</b> · PA-772 / US-222 North (~50–55 min)'},
+    {time:'9:00 – 9:15 PM', icon:'🏨', title:'Check in · Hampton Inn & Suites Kutztown', sub:'15080 Kutztown Rd, Kutztown, PA 19530',
+      notes:['Hot breakfast included in the morning'],
+      nav:'Hampton Inn & Suites Kutztown, 15080 Kutztown Rd, Kutztown, PA 19530', tel:'484-641-8800',
+      url:'https://hilton.app.link', urlLabel:'Hilton Honors'}
+  ]
+},
+{
+  id:'d2', date:'2026-12-06', tab:'Sun 12/6',
+  title:'Kutztown, PA → Long Beach, NY',
+  meta:'~168 miles · ~3 hr 25 min driving · lunch in Tarrytown',
+  items:[
+    {time:'7:45 – 8:30 AM', icon:'🥞', title:'Hot breakfast & check-out', sub:'Hampton Inn & Suites Kutztown'},
+    {drive:'<b>8:30 – 8:45 AM</b> · US-222 N → I-78 E (~20–25 min)'},
+    {time:'8:55 – 9:15 AM', icon:'⛽', title:'Refuel #2 · Costco Gas Allentown', sub:'791 N Krocks Rd · I-78 Exit 49B / PA-100 N',
+      notes:['Members only · Sunday gas typically opens 7 AM'],
+      nav:'Costco Gasoline, 791 N Krocks Rd, Allentown, PA 18106'},
+    {drive:'<b>9:15 AM</b> · I-78 E → I-287 N → Mario Cuomo (Tappan Zee) Bridge → Tarrytown (~1 hr 50 min – 2 hr 5 min)'},
+    {time:'11:30 AM – 1:30 PM', icon:'🍔', title:'Brunch / lunch · Horsefeathers', sub:'94 N Broadway, Tarrytown, NY',
+      warn:"Most listings show Horsefeathers opening at 12:00 PM on Sundays (not 11:30), and weekend waits can run long. Call when you leave Allentown to confirm and get your name down. If it’s noon, do the stroll below first.",
+      nav:'Horsefeathers, 94 N Broadway, Tarrytown, NY 10591', tel:'914-631-6606'},
+    {time:'1:30 – 2:30 PM (optional)', icon:'🚶', title:'Stroll Tarrytown or the Sleepy Hollow RiverWalk', sub:'North Broadway / Main Street shops, or the Hudson riverfront',
+      map:'Sleepy Hollow RiverWalk Park, Sleepy Hollow, NY'},
+    {drive:'<b>2:30 PM</b> · I-87 S → Saw Mill or Sprain Brook Pkwy → Whitestone (I-678 S) or Throgs Neck (I-295 S) → Cross Island Pkwy S → Southern State Pkwy E → Meadowbrook Pkwy S → Loop Pkwy W'},
+    {time:'3:45 – 4:10 PM', icon:'🏠', title:'Arrive home base · Long Beach', sub:'847 E Broadway, Long Beach, NY 11561',
+      nav:'847 E Broadway, Long Beach, NY 11561'}
+  ]
+},
+{
+  id:'d3', date:'2026-12-07', tab:'Mon 12/7',
+  title:'Long Beach, Merrick & the South Shore',
+  meta:'No reservations — play it by ear',
+  items:[
+    {tip:'No set schedule today. Pick from each list below. Save Magic of Lights for after dark (sunset is around 4:30 PM).'},
+    {section:'☕ Morning coffee & bagels'},
+    {icon:'🥯', title:'Long Beach Bagel Cafe', sub:'757 E Park Ave · closest to home base', nav:'Long Beach Bagel Cafe, 757 E Park Ave, Long Beach, NY'},
+    {icon:'🥯', title:'Max Bialystok & Co.', sub:'159 E Park Ave · old-school bagels, expect a line', nav:'Max Bialystok & Company, 159 E Park Ave, Long Beach, NY'},
+    {icon:'☕', title:'The Library Coffee House', sub:'Long Beach', map:'The Library Coffee House Long Beach NY'},
+    {icon:'🍩', title:'Dough Hut', sub:'891 W Beech St · West End donuts', nav:'Dough Hut, 891 W Beech St, Long Beach, NY'},
+    {icon:'🥐', title:"Blacksmith's Breads", sub:'870 W Beech St · West End bakery (morning buns, croissants)', nav:"Blacksmith's Breads, 870 W Beech St, Long Beach, NY"},
+    {section:'🌊 Daytime sights & walks'},
+    {icon:'🌅', title:'Long Beach Boardwalk', sub:'2.2-mile oceanfront walk', map:'Long Beach Boardwalk, Long Beach, NY'},
+    {icon:'🪨', title:'Point Lookout / Jones Inlet jetty', sub:'~10 min east via Lido Blvd', nav:'Point Lookout Town Park, Point Lookout, NY'},
+    {icon:'🐐', title:'Norman J. Levy Park & Preserve', sub:'1600 Merrick Rd, Merrick · bayside trails, skyline views, Nigerian dwarf goats',
+      nav:'Norman J. Levy Park and Preserve, 1600 Merrick Rd, Merrick, NY'},
+    {icon:'⚓', title:"Freeport's Nautical Mile", sub:'Woodcleft Ave waterfront', notes:['Quieter in December; some spots are seasonal'], nav:'Nautical Mile, Woodcleft Ave, Freeport, NY'},
+    {section:'🍕 Casual lunch & snacks'},
+    {icon:'🍕', title:"Gino's of Long Beach", sub:'16 W Park Ave · classic NY slice', nav:"Gino's of Long Beach, 16 W Park Ave, Long Beach, NY"},
+    {icon:'🥪', title:'Lido Kosher Deli', sub:'641 E Park Ave · pastrami, brisket', nav:'Lido Kosher Deli, 641 E Park Ave, Long Beach, NY', tel:'516-431-4411'},
+    {icon:'🦪', title:"Peter's Clam Bar", sub:'600 Long Beach Rd, Island Park · year-round, since 1940', nav:"Peter's Clam Bar, 600 Long Beach Rd, Island Park, NY", tel:'516-432-0505'},
+    {icon:'🎣', title:"Ted's Fishing Station", sub:'143 Bayside Dr, Point Lookout', warn:'This is a summer bait shop and outdoor bar, so it’s likely closed in December. Check before you drive over.', map:"Ted's Fishing Station, Point Lookout, NY"},
+    {icon:'🥖', title:'My Hero Deli', sub:'North Merrick', map:'My Hero Deli North Merrick NY'},
+    {icon:'🍗', title:'The Pit Stop', sub:'1706 Sunrise Hwy, Merrick · as seen on Diners, Drive-ins and Dives', nav:'The Pit Stop, 1706 Sunrise Hwy, Merrick, NY', tel:'516-223-7799'},
+    {icon:'🧋', title:'Hard Bean Merrick', sub:'15 Merrick Ave · coffee & smoothies', nav:'Hard Bean Coffee, 15 Merrick Ave, Merrick, NY'},
+    {section:'✨ Evening'},
+    {time:'5:00 – 10:00 PM', icon:'🎄', title:'Magic of Lights · Jones Beach State Park', sub:'Wantagh · 2.5-mile drive-through light show',
+      notes:['Priced per car; buying online ahead is usually cheaper than paying at the gate','~20–25 min from Long Beach'],
+      nav:'Magic of Lights, Jones Beach State Park, Wantagh, NY', url:'https://www.magicoflights.com', urlLabel:'Tickets'}
+  ]
+},
+{
+  id:'d4', date:'2026-12-08', tab:'Tue 12/8',
+  title:'Manhattan Day 1: Downtown Icons + Midtown Holiday Loop',
+  meta:'All walk-up · LIRR in, subway around',
+  items:[
+    {tip:'Buy LIRR tickets in the <b>TrainTime</b> app (off-peak is cheaper). On the subway, just tap your phone or card at the turnstile (OMNY).'},
+    {icon:'🚆', title:'Getting there', sub:'LIRR Long Beach → Penn Station, then A/C/E downtown to West 4th St–Washington Sq',
+      nav:'Long Beach LIRR Station, Long Beach, NY', url:'https://www.mta.info/traintime', urlLabel:'TrainTime'},
+    {time:'Stop 1 · morning', icon:'🏛️', title:'Greenwich Village & SoHo', sub:'Washington Square Arch & Christmas tree',
+      notes:['Coffee/pastry: Caffe Reggio, La Cabra, Felix Roasting Co.','Slice: Joe’s Pizza or Bleecker Street Pizza','Then wander SoHo & Nolita’s decorated streets'],
+      map:'Washington Square Arch, New York, NY'},
+    {drive:'<b>Subway north:</b> B, D, F or M from Broadway–Lafayette St → 42 St–Bryant Park'},
+    {time:'Stop 2', icon:'⛸️', title:'Bryant Park Winter Village + NY Public Library', sub:'Holiday Shops Mon–Fri 11 AM – 8 PM',
+      notes:['NYPL main branch (42nd & Fifth): Astor Hall tree and the Rose Main Reading Room','Optional: walk down to 34th St for the Macy’s Herald Square windows'],
+      map:'Bryant Park Winter Village, New York, NY'},
+    {time:'Stop 3', icon:'🎄', title:'Fifth Avenue & Rockefeller Center', sub:'Saks · St. Patrick’s Cathedral · the Tree (lit Dec 2) · Bergdorf Goodman',
+      map:'Rockefeller Center Christmas Tree, New York, NY'},
+    {time:'Stop 4 · lunch', icon:'🥪', title:'Carnegie Deli', sub:'834 7th Ave (between 53rd & 54th) · walk-in',
+      notes:['Reopened Sept 2026 after 10 years; open 11 AM – 10 PM','Pastrami, matzo ball soup, cheesecake'],
+      warn:'From Rockefeller Center it’s about a 10-minute walk west, not the 3 minutes Gemini said.',
+      nav:'Carnegie Deli, 834 7th Ave, New York, NY 10019'},
+    {time:'Stop 5', icon:'🚉', title:'Grand Central Holiday Fair', sub:'Vanderbilt Hall · 42nd St & Park Ave · runs through Dec 24',
+      notes:['Indoor craft fair; snacks in the Dining Concourse downstairs'],
+      tip:'Heading home: you can catch the LIRR right here from <b>Grand Central Madison</b> (change at Jamaica for Long Beach) instead of walking back to Penn.',
+      map:'Grand Central Terminal, 89 E 42nd St, New York, NY'}
+  ]
+},
+{
+  id:'d5', date:'2026-12-09', tab:'Wed 12/9',
+  title:'Manhattan Day 2: Hudson Yards, Central Park & Upper West Side',
+  meta:'All walk-up · LIRR in, subway around',
+  items:[
+    {icon:'🚆', title:'Getting there', sub:'LIRR Long Beach → Penn Station', nav:'Long Beach LIRR Station, Long Beach, NY', url:'https://www.mta.info/traintime', urlLabel:'TrainTime'},
+    {time:'Stop 1', icon:'💡', title:'Hudson Yards & The High Line', sub:'10-min walk west from Penn along 33rd St',
+      notes:['Shine Bright light installation (2 million lights, through Jan 7)','Stroll the northern section of the High Line'],
+      map:'The Shops at Hudson Yards, New York, NY'},
+    {drive:'<b>Subway:</b> A, C or 1 from 34 St–Penn Station → 59 St–Columbus Circle'},
+    {time:'Stop 2', icon:'🎁', title:'Columbus Circle Holiday Market', sub:'Southwest corner of Central Park',
+      warn:'2026 dates weren’t posted when I checked. In past years it ran about Dec 2–31, so it should be open, but it’s worth a quick check.',
+      map:'Columbus Circle Holiday Market, New York, NY'},
+    {time:'Stop 3', icon:'🌳', title:'Central Park walk', sub:'Wollman Rink → The Mall / Literary Walk → Bethesda Terrace & Fountain → Bow Bridge → Strawberry Fields',
+      notes:['Exit at W 72nd St, across from The Dakota'], map:'Bethesda Terrace, Central Park, New York, NY'},
+    {time:'Stop 4', icon:'🍪', title:'Upper West Side stroll & bakeries', sub:'The Dakota · The San Remo · Columbus & Amsterdam Aves · Lincoln Center',
+      notes:['Levain Bakery: 167 W 74th St','Zabar’s: 2245 Broadway at W 80th','Gray’s Papaya: 2090 Broadway at W 72nd','Maman: 152 Columbus Ave (66th–67th), closes around 6 PM'],
+      tip:'Maman and Lincoln Center are back down near 66th St. They’re easiest right after Columbus Circle, before you go into the park.',
+      map:'Levain Bakery, 167 W 74th St, New York, NY'},
+    {time:'Evening finale', icon:'🌮', title:'Birria-Landia taco truck', sub:'Broadway & W 72nd St · beef birria tacos, mulitas, consomé',
+      warn:'Gemini placed the truck at Amsterdam & W 70th, opening at 4 PM. Local coverage puts the UWS truck at Broadway & W 72nd, 5 PM – 1 AM. Check @birrialandia on Instagram before you walk over.',
+      notes:['Then take the 1, 2 or 3 from 72nd St straight down to Penn Station'],
+      map:'Birria-Landia, Broadway & W 72nd St, New York, NY', url:'https://www.instagram.com/birrialandia/', urlLabel:'Instagram'}
+  ]
+},
+{
+  id:'d6', date:'2026-12-10', tab:'Thu 12/10',
+  title:'Long Beach, NY → Huntersville, NC',
+  meta:'~685 miles · ~10.5 – 11.5 hr driving',
+  items:[
+    {time:'6:30 – 7:00 AM', icon:'🚐', title:'Depart Long Beach', sub:'Loop Pkwy → Meadowbrook / Southern State / Belt Pkwy → Verrazzano-Narrows Bridge (I-278 W) → Goethals Bridge → I-78 W',
+      notes:['E-ZPass ready'], nav:'Goethals Bridge'},
+    {time:'9:00 – 9:30 AM', icon:'⛽', title:'Refuel #1 · Costco Gas Allentown', sub:'791 N Krocks Rd · I-78 Exit 49B / PA-100 N',
+      notes:['Weekday gas typically opens 6 AM'], nav:'Costco Gasoline, 791 N Krocks Rd, Allentown, PA 18106'},
+    {drive:'<b>9:30 AM</b> · I-78 W → I-81 S (~4 hr – 4 hr 15 min)'},
+    {time:'1:30 – 2:15 PM', icon:'🥩', title:"Refuel #2 & lunch · Buc-ee's", sub:'Mount Crawford, VA · I-81 Exit 240',
+      nav:"6500 Buc-ee's Blvd, Mount Crawford, VA 22841"},
+    {drive:'<b>2:15 PM</b> · I-81 S → I-77 S (~4 hr 30–45 min)'},
+    {time:'6:45 – 7:15 PM', icon:'🏡', title:'Arrive home · Huntersville, NC', nav:'Huntersville, NC'}
+  ]
+},
+{
+  id:'info', tab:'Info', title:'Key info & quick links', meta:'Addresses, phone numbers and apps',
+  custom:true
+}
+];
+
+// ---------- render ----------
+const done = JSON.parse(localStorage.getItem('nyTripDone') || '{}');
+function saveDone(){ try{localStorage.setItem('nyTripDone', JSON.stringify(done));}catch(e){} }
+
+function buttons(it){
+  let b = '';
+  if(it.nav) b += `<a class="btn go" href="${nav(it.nav)}" target="_blank" rel="noopener">🧭 Navigate</a>`;
+  if(it.map) b += `<a class="btn" href="${map(it.map)}" target="_blank" rel="noopener">📍 Map</a>`;
+  if(it.tel) b += `<a class="btn" href="${tel(it.tel)}">📞 ${it.tel}</a>`;
+  if(it.url) b += `<a class="btn" href="${it.url}" target="_blank" rel="noopener">🔗 ${it.urlLabel||'Website'}</a>`;
+  return b ? `<div class="btns">${b}</div>` : '';
+}
+
+function renderItem(it, key){
+  if(it.section) return `<div class="sect">${it.section}</div>`;
+  if(it.drive)   return `<div class="drive"><span>🛣️</span><span>${it.drive}</span></div>`;
+  if(it.tip && !it.title)  return `<div class="callout tip">💡 ${it.tip}</div>`;
+  const isDone = !!done[key];
+  return `<div class="card ${isDone?'done':''}" id="c-${key}">
+    <div class="stop">
+      <div class="ico">${it.icon||'•'}</div>
+      <div class="body">
+        ${it.time?`<div class="time">${it.time}</div>`:''}
+        <div class="title">${it.title}</div>
+        ${it.sub?`<div class="sub">${it.sub}</div>`:''}
+        ${it.notes?`<ul class="notes">${it.notes.map(n=>`<li>${n}</li>`).join('')}</ul>`:''}
+        ${it.warn?`<div class="callout warn">⚠️ ${it.warn}</div>`:''}
+        ${it.tip?`<div class="callout tip">💡 ${it.tip}</div>`:''}
+        ${buttons(it)}
+      </div>
+      <div class="chk" role="checkbox" aria-checked="${isDone}" onclick="toggle('${key}')">${isDone?'✓':''}</div>
+    </div>
+  </div>`;
+}
+
+function renderInfo(){
+  const tile = (href, ic, t1, t2, ext=true) =>
+    `<a class="tile" href="${href}" ${ext?'target="_blank" rel="noopener"':''}><span style="font-size:20px">${ic}</span><div><div class="t1">${t1}</div><div class="t2">${t2}</div></div></a>`;
+  return `
+  <div class="sect">Key addresses</div>
+  <div class="card kv">
+    <div><b>Home base · Long Beach</b>847 E Broadway, Long Beach, NY 11561
+      <div class="btns"><a class="btn go" href="${nav('847 E Broadway, Long Beach, NY 11561')}" target="_blank">🧭 Navigate</a></div></div>
+    <div><b>Sat night hotel</b>Hampton Inn & Suites Kutztown · 15080 Kutztown Rd, Kutztown, PA 19530
+      <div class="btns"><a class="btn go" href="${nav('Hampton Inn & Suites Kutztown, 15080 Kutztown Rd, Kutztown, PA 19530')}" target="_blank">🧭 Navigate</a><a class="btn" href="${tel('484-641-8800')}">📞 484-641-8800</a></div></div>
+    <div><b>Confirmed reservation</b>Miller's Smorgasbord · Sat Dec 5, 7:00 PM · 2811 Lincoln Hwy E, Ronks, PA
+      <div class="btns"><a class="btn" href="${tel('717-687-6621')}">📞 717-687-6621</a></div></div>
+    <div><b>Vehicle</b>Chrysler Pacifica · 19-gal tank · ~500+ mi highway range</div>
+  </div>
+
+  <div class="sect">Quick-launch apps & links</div>
+  <div class="grid">
+    ${tile('https://hilton.app.link','🏨','Hilton Honors','Kutztown digital key')}
+    ${tile('https://www.mta.info/traintime','🚆','LIRR TrainTime','Tickets & schedules')}
+    ${tile('https://omny.info','💳','OMNY','Tap-to-ride subway')}
+    ${tile('https://www.mta.info/maps','🗺️','Subway map','MTA maps')}
+    ${tile('https://www.magicoflights.com','✨','Magic of Lights','Jones Beach tickets')}
+    ${tile('https://www.millerssmorgasbord.com/information','🍽️',"Miller's",'Hours & info')}
+    ${tile('https://forecast.weather.gov/MapClick.php?lat=40.5884&lon=-73.6579','🌦️','Weather','Long Beach forecast')}
+    ${tile('https://forecast.weather.gov/MapClick.php?lat=40.7580&lon=-73.9855','🌆','Weather','Manhattan forecast')}
+    ${tile('https://www.instagram.com/birrialandia/','🌮','Birria-Landia','Truck locations')}
+    ${tile('https://www.e-zpassny.com','🛣️','E-ZPass NY','Tolls account')}
+  </div>
+
+  <div class="sect">Handy numbers</div>
+  <div class="card kv">
+    <div><b>Horsefeathers · Tarrytown</b><a href="${tel('914-631-6606')}">914-631-6606</a></div>
+    <div><b>Lido Kosher Deli</b><a href="${tel('516-431-4411')}">516-431-4411</a></div>
+    <div><b>Peter's Clam Bar</b><a href="${tel('516-432-0505')}">516-432-0505</a></div>
+  </div>`;
+}
+
+function render(){
+  const tabs = document.getElementById('tabs');
+  const today = new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD local
+  tabs.innerHTML = DAYS.map(d => `<button id="t-${d.id}" onclick="show('${d.id}')">${d.tab}${d.date===today?'<span class="dot"></span>':''}</button>`).join('');
+  document.getElementById('main').innerHTML = DAYS.map(d => `
+    <section id="s-${d.id}" class="hidden">
+      <div class="dayhead"><h2>${d.title}</h2><div class="meta">${d.meta}</div></div>
+      ${d.custom ? renderInfo() : d.items.map((it,i)=>renderItem(it, d.id+'-'+i)).join('')}
+    </section>`).join('');
+  const match = DAYS.find(d => d.date === today);
+  show(match ? match.id : (localStorage.getItem('nyTripTab') || 'd1'));
+  countdown(today);
+}
+
+function show(id){
+  DAYS.forEach(d=>{
+    document.getElementById('s-'+d.id).classList.toggle('hidden', d.id!==id);
+    document.getElementById('t-'+d.id).classList.toggle('on', d.id===id);
+  });
+  try{localStorage.setItem('nyTripTab', id);}catch(e){}
+  const b = document.getElementById('t-'+id); if(b) b.scrollIntoView({inline:'center', block:'nearest'});
+  window.scrollTo(0,0);
+}
+
+function toggle(key){
+  done[key] = !done[key]; if(!done[key]) delete done[key]; saveDone();
+  const c = document.getElementById('c-'+key); c.classList.toggle('done', !!done[key]);
+  const k = c.querySelector('.chk'); k.textContent = done[key]?'✓':''; k.setAttribute('aria-checked', !!done[key]);
+}
+function resetChecks(){ if(confirm('Clear all check-offs?')){ Object.keys(done).forEach(k=>delete done[k]); saveDone(); render(); } }
+
+function countdown(today){
+  const el = document.getElementById('countdown');
+  const start = new Date('2026-12-05T00:00:00'), end = new Date('2026-12-10T23:59:59'), now = new Date();
+  if(now < start){ const n = Math.ceil((start - now)/86400000); el.textContent = n===1 ? 'Tomorrow!' : `${n} days to go`; }
+  else if(now <= end){ const d = DAYS.findIndex(x=>x.date===today); el.textContent = `Day ${d+1} of 6`; }
+  else el.textContent = 'Welcome home 🏡';
+}
+
+render();
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+</script>
+</body>
+</html>

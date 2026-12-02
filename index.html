@@ -104,6 +104,7 @@
 <script>
 // ---------- helpers ----------
 const nav  = q => 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(q);
+const walk = q => 'https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=' + encodeURIComponent(q);
 const map  = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
 const tel  = n => 'tel:' + n.replace(/[^0-9+]/g,'');
 // Open the installed Android app via MTA's verified app-link domains
@@ -199,13 +200,13 @@ const DAYS = [
   ]
 },
 {
-  id:'d4', date:'2026-12-08', tab:'Tue 12/8',
+  id:'d4', date:'2026-12-08', tab:'Tue 12/8', walk:true,
   title:'Manhattan Day 1: Downtown Icons + Midtown Holiday Loop',
   meta:'All walk-up · LIRR in, subway around',
   items:[
     {tip:'Buy LIRR tickets in the <b>TrainTime</b> app (off-peak is cheaper). On the subway, just tap your phone or card at the turnstile (OMNY).'},
     {icon:'🚆', title:'Getting there', sub:'LIRR Long Beach → Penn Station, then A/C/E downtown to West 4th St–Washington Sq',
-      apps:['tt','mta'], nav:'Long Beach LIRR Station, Long Beach, NY'},
+      apps:['tt','mta'], nav:'Long Beach LIRR Station, Long Beach, NY', keepNav:true},
     {time:'Stop 1 · morning', icon:'🏛️', title:'Greenwich Village & SoHo', sub:'Washington Square Arch & Christmas tree',
       notes:['Coffee/pastry: Caffe Reggio, La Cabra, Felix Roasting Co.','Slice: Joe’s Pizza or Bleecker Street Pizza','Then wander SoHo & Nolita’s decorated streets'],
       map:'Washington Square Arch, New York, NY'},
@@ -226,11 +227,11 @@ const DAYS = [
   ]
 },
 {
-  id:'d5', date:'2026-12-09', tab:'Wed 12/9',
+  id:'d5', date:'2026-12-09', tab:'Wed 12/9', walk:true,
   title:'Manhattan Day 2: Hudson Yards, Central Park & Upper West Side',
   meta:'All walk-up · LIRR in, subway around',
   items:[
-    {icon:'🚆', title:'Getting there', sub:'LIRR Long Beach → Penn Station', apps:['tt'], nav:'Long Beach LIRR Station, Long Beach, NY'},
+    {icon:'🚆', title:'Getting there', sub:'LIRR Long Beach → Penn Station', apps:['tt'], nav:'Long Beach LIRR Station, Long Beach, NY', keepNav:true},
     {time:'Stop 1', icon:'💡', title:'Hudson Yards & The High Line', sub:'10-min walk west from Penn along 33rd St',
       notes:['Shine Bright light installation (2 million lights, through Jan 7)','Stroll the northern section of the High Line'],
       map:'The Shops at Hudson Yards, New York, NY'},
@@ -276,16 +277,18 @@ const DAYS = [
 const done = JSON.parse(localStorage.getItem('nyTripDone') || '{}');
 function saveDone(){ try{localStorage.setItem('nyTripDone', JSON.stringify(done));}catch(e){} }
 
-function buttons(it){
+function buttons(it, walkDay){
   let b = appBtns(it.apps);
-  if(it.nav) b += `<a class="btn go" href="${nav(it.nav)}" target="_blank" rel="noopener">🧭 Navigate</a>`;
-  if(it.map) b += `<a class="btn" href="${map(it.map)}" target="_blank" rel="noopener">📍 Map</a>`;
+  const dest = it.nav || it.map;
+  if(walkDay && dest && !it.keepNav){ b += `<a class="btn go" href="${walk(dest)}" target="_blank" rel="noopener">🚶 Walk here</a>`; }
+  else if(it.nav) b += `<a class="btn go" href="${nav(it.nav)}" target="_blank" rel="noopener">🧭 Navigate</a>`;
+  if(it.map && !(walkDay && !it.keepNav)) b += `<a class="btn" href="${map(it.map)}" target="_blank" rel="noopener">📍 Map</a>`;
   if(it.tel) b += `<a class="btn" href="${tel(it.tel)}">📞 ${it.tel}</a>`;
   if(it.url) b += `<a class="btn" href="${it.url}" target="_blank" rel="noopener">🔗 ${it.urlLabel||'Website'}</a>`;
   return b ? `<div class="btns">${b}</div>` : '';
 }
 
-function renderItem(it, key){
+function renderItem(it, key, walkDay){
   if(it.section) return `<div class="sect">${it.section}</div>`;
   if(it.drive)   return `<div class="drive"><span>${it.apps?'🚇':'🛣️'}</span><span>${it.drive}${it.apps?`<div class="btns">${appBtns(it.apps)}</div>`:''}</span></div>`;
   if(it.tip && !it.title)  return `<div class="callout tip">💡 ${it.tip}</div>`;
@@ -300,7 +303,7 @@ function renderItem(it, key){
         ${it.notes?`<ul class="notes">${it.notes.map(n=>`<li>${n}</li>`).join('')}</ul>`:''}
         ${it.warn?`<div class="callout warn">⚠️ ${it.warn}</div>`:''}
         ${it.tip?`<div class="callout tip">💡 ${it.tip}</div>`:''}
-        ${buttons(it)}
+        ${buttons(it, walkDay)}
       </div>
       <div class="chk" role="checkbox" aria-checked="${isDone}" onclick="toggle('${key}')">${isDone?'✓':''}</div>
     </div>
@@ -352,7 +355,7 @@ function render(){
   document.getElementById('main').innerHTML = DAYS.map(d => `
     <section id="s-${d.id}" class="hidden">
       <div class="dayhead"><h2>${d.title}</h2><div class="meta">${d.meta}</div></div>
-      ${d.custom ? renderInfo() : d.items.map((it,i)=>renderItem(it, d.id+'-'+i)).join('')}
+      ${d.custom ? renderInfo() : d.items.map((it,i)=>renderItem(it, d.id+'-'+i, d.walk)).join('')}
     </section>`).join('');
   const match = DAYS.find(d => d.date === today);
   show(match ? match.id : (localStorage.getItem('nyTripTab') || 'd1'));

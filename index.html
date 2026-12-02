@@ -106,14 +106,16 @@
 const nav  = q => 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(q);
 const map  = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
 const tel  = n => 'tel:' + n.replace(/[^0-9+]/g,'');
-// Open an installed Android app; if it can't be opened, fall back to its Play Store page.
+// Open the installed Android app via MTA's verified app-link domains
+// (traintime.mta.info -> TrainTime, app.mta.info -> MTA app). If Android can't
+// hand the link to the app, Chrome falls back to the app's Play Store page.
 const APPS = {
-  tt:  {pkg:'com.mta.mobileapp', label:'TrainTime', icon:'🚆'},  // LIRR tickets & times
-  mta: {pkg:'info.mta.mymta',    label:'MTA app',   icon:'🚇'}   // subway arrivals & status
+  tt:  {pkg:'com.mta.mobileapp', host:'traintime.mta.info', label:'TrainTime', icon:'🚆'},  // LIRR tickets & times
+  mta: {pkg:'info.mta.mymta',    host:'app.mta.info',       label:'MTA app',   icon:'🚇'}   // subway arrivals & status
 };
 const play = pkg => 'https://play.google.com/store/apps/details?id=' + pkg;
 const appLink = k => { const a = APPS[k];
-  return 'intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=' + a.pkg +
+  return 'intent://' + a.host + '/#Intent;scheme=https;package=' + a.pkg +
          ';S.browser_fallback_url=' + encodeURIComponent(play(a.pkg)) + ';end'; };
 const appBtns = list => (list||[]).map(k => `<a class="btn app" href="${appLink(k)}">${APPS[k].icon} Open ${APPS[k].label}</a>`).join('');
 

@@ -210,12 +210,13 @@ const DAYS = [
   meta:'MSG tour 10:30 AM · Village & Chinatown · Bryant Park & Grand Central · Fifth Ave at dusk · Rolf’s',
   items:[
     {tip:'Buy LIRR tickets in the <b>TrainTime</b> app (off-peak is cheaper). On the subway, just tap your phone or card at the turnstile (OMNY). Sunset is ~4:30, and today is built around it.'},
-    {icon:'☕', title:'Coffee before the train · Long Beach', sub:'A few blocks east of the station on E Park Ave',
-      notes:['Coffee Nut Cafe: 250 E Park Ave, a cozy local spot','D’eCaffe: 151 E Park Ave','Max Bialystok & Co.: 159 E Park Ave, for a bagel to go'],
-      tip:'Hours for these small shops change. Check Google Maps the night before.',
-      map:'Coffee Nut Cafe, 250 E Park Ave, Long Beach, NY', keepNav:true},
-    {icon:'🚆', title:'Getting there', sub:'LIRR Long Beach → Penn Station (MSG is directly upstairs) · aim to arrive by ~10:00',
-      apps:['tt'], nav:'Long Beach LIRR Station, Long Beach, NY', keepNav:true},
+    {time:'7:56 AM bus · 8:24 AM train', icon:'🚌', title:'Getting there · bus + LIRR to Penn', sub:'Direct train, no transfer · Peak fare',
+      notes:['<b>7:56 AM</b>: East Loop bus at E Broadway & Maple Blvd (backup: 7:41 AM). $2.25, exact cash or a Long Beach Bus Pass',
+             '<b>8:08 AM</b>: arrive Long Beach LIRR station',
+             '<b>8:24 AM</b>: train departs Long Beach',
+             '<b>9:16 AM</b>: arrive Penn Station. Follow signs upstairs to MSG’s Chase Square entrance (7th Ave, 31st–33rd St)'],
+      tip:'You’ll have about an hour before the tour. Grab coffee at <b>Culture Espresso</b>, 307 W 38th St (~8-min walk, opens 7 AM), and be back at MSG by 10:15.',
+      apps:['tt'], map:'E Broadway & Maple Blvd, Long Beach, NY 11561', keepNav:true},
     {time:'Stop 1 · 10:30 AM · booked ✅', icon:'🏀', title:'Madison Square Garden Tour Experience', sub:'60-min behind-the-scenes tour',
       notes:['Check in at the Chase Square entrance, 7th Ave between 31st & 33rd St. Get there ~15 min early','Includes backstage areas, luxury suites and the bridge view of the ceiling'],
       map:'Madison Square Garden, 4 Pennsylvania Plaza, New York, NY', url:'https://www.msg.com/venue-tours/madison-square-garden', urlLabel:'MSG Tours'},
@@ -254,11 +255,16 @@ const DAYS = [
   title:'Manhattan Day 2: Rockettes, Central Park, UWS & Hudson Yards at Night',
   meta:'Rockettes 11 AM · hidden burger lunch · park and UWS · Shine Bright after dark, steps from Penn',
   items:[
-    {icon:'☕', title:'Coffee before the train · Long Beach', sub:'A few blocks east of the station on E Park Ave',
-      notes:['Coffee Nut Cafe: 250 E Park Ave','D’eCaffe: 151 E Park Ave','Max Bialystok & Co.: 159 E Park Ave, for a bagel to go'],
+    {time:'8:11 AM bus · 8:47 AM train', icon:'🚌', title:'Getting there · bus + LIRR to Grand Central', sub:'Peak fare · TrainTime will show whether it’s direct or a change at Jamaica',
+      notes:['<b>8:11 AM</b>: East Loop bus at E Broadway & Maple Blvd (backup: 7:56 AM). $2.25, exact cash',
+             '<b>8:23 AM</b>: arrive Long Beach LIRR station, with 24 minutes to grab coffee (see below)',
+             '<b>8:47 AM</b>: train departs Long Beach',
+             '<b>9:39 AM</b>: arrive Grand Central Madison. Take the escalators up and follow signs for the 47th/48th St exits',
+             '<b>~9:47–10:00 AM</b>: walk west on 47th or 48th to 6th Ave, then north to 50th St (~10–12 min)'],
+      apps:['tt'], map:'E Broadway & Maple Blvd, Long Beach, NY 11561', keepNav:true},
+    {icon:'☕', title:'Coffee during the wait · Long Beach', sub:'Near the station on Park Ave',
+      notes:['Starbucks: 2 E Park Ave, right by the station, the safe bet for time','Coffee Nut Cafe: 250 E Park Ave, a cozy local spot a few blocks east','D’eCaffe: 151 E Park Ave'],
       map:'Coffee Nut Cafe, 250 E Park Ave, Long Beach, NY', keepNav:true},
-    {icon:'🚆', title:'Getting there', sub:'LIRR Long Beach → Penn Station, then B/D/F/M from 34 St–Herald Sq → 47–50 Sts–Rockefeller Ctr (or a ~20-min walk) · aim to reach Radio City by ~10:30',
-      apps:['tt','mta'], nav:'Long Beach LIRR Station, Long Beach, NY', keepNav:true},
     {time:'Stop 1 · 11:00 AM · booked ✅', icon:'💃', title:'Rockettes Christmas Spectacular · Radio City', sub:'1260 6th Ave (50th–51st St) · 90 min, no intermission · out ~12:30',
       notes:['Have your tickets ready on your phone','Doors open before showtime, so arriving early lets you see the Art Deco lobby'],
       map:'Radio City Music Hall, 1260 6th Ave, New York, NY', url:'https://www.rockettes.com/christmas/', urlLabel:'Rockettes'},
@@ -358,6 +364,13 @@ function renderInfo(){
     <div><b>Confirmed reservation</b>Miller's Smorgasbord · Sat Dec 5, 7:00 PM · 2811 Lincoln Hwy E, Ronks, PA
       <div class="btns"><a class="btn" href="${tel('717-687-6621')}">📞 717-687-6621</a></div></div>
     <div><b>Vehicle</b>Chrysler Pacifica · 19-gal tank · ~500+ mi highway range</div>
+  </div>
+
+  <div class="sect">Transit reminders</div>
+  <div class="card kv">
+    <div><b>Long Beach bus</b>$2.25 per ride, exact cash (bring quarters or small bills) or a Long Beach Bus Pass. Stop: E Broadway & Maple Blvd</div>
+    <div><b>LIRR tickets</b>Buy in TrainTime before boarding. Morning trains into the city are Peak. Before buying a Day Pass, compare it with a Peak one-way in and an Off-Peak one-way home in the app</div>
+    <div><b>Getting home at night</b>Check the evening East Loop / Late Night Express times before heading in. If there’s no bus, take a cab or rideshare from the station</div>
   </div>
 
   <div class="sect">Quick-launch apps & links</div>

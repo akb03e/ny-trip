@@ -276,7 +276,7 @@ const DAYS = [
 {
   id:'d5', date:'2026-12-09', tab:'Wed 12/9', walk:true,
   title:'Manhattan Day 2: Rockettes, Central Park & Midtown After Dark',
-  meta:'Rockettes 11 AM · hidden burger lunch · Central Park · lit tree + Saks light show · Bryant Park · Grand Central · dinner',
+  meta:'Rockettes 11 AM · hidden burger lunch · Central Park · lit tree + Saks light show · Bryant Park · Grand Central · dinner · LIRR home 8:43/8:52 → Long Beach 9:49',
   items:[
     {time:'8:11 AM bus · 8:47 AM train', icon:'🚌', title:'Getting there · bus + LIRR to Grand Central', sub:'Direct train to Grand Central, no transfer · Peak fare',
       notes:['<b>8:11 AM</b>: East Loop bus at E Broadway & Maple Blvd (backup: 7:56 AM). $2.25, exact cash',
@@ -352,7 +352,14 @@ const DAYS = [
              'Exit and walk <b>east on 23rd St</b> past Lexington to 3rd Ave, then <b>right (south) on 3rd Ave</b> one block to 22nd St. Rolf’s is on the corner (281 3rd Ave)'],
       notes:['<b>Grand Central Oyster Bar</b> (since 1913): sit at the counter for chowder, a pan roast or oysters. Open weekdays until 8:30 PM. Easiest: the LIRR home is right downstairs at Grand Central Madison',
              '<b>Rolf’s</b>, 281 3rd Ave at 22nd: the most over-the-top Christmas decorations in the city. Walk in, and take the bar if there’s no table. 6 train from Grand Central → 23 St. Afterward, cab to Penn or the 6 back to Grand Central for the LIRR'],
-      apps:['mta','tt'], map:'Grand Central Oyster Bar, 89 E 42nd St, New York, NY'}
+      apps:['mta','tt'], map:'Grand Central Oyster Bar, 89 E 42nd St, New York, NY'},
+    {time:'8:43 or 8:52 PM train → arrive 9:49 PM', icon:'🚆', title:'LIRR home to Long Beach · pick one', sub:'Both get you to Long Beach at 9:49 · Off-Peak fare (after 8 PM)',
+      route:['<b>After the Oyster Bar → Grand Central Madison, 8:43 PM</b>: from the Dining Concourse, follow signs for <b>LIRR / Grand Central Madison</b> and take the long escalators down. Leave the table by ~8:20; the escalators alone take a few minutes',
+             'Board the <b>Hempstead-bound</b> train. At <b>Jamaica</b>, get off and cross the platform to the <b>Long Beach</b> train (check the boards or TrainTime for the track)',
+             '<b>After Rolf’s → Penn Station, 8:52 PM</b>: grab a cab or rideshare on 3rd Ave to Penn Station (~15 min). Leave Rolf’s by ~8:25',
+             'At Penn, follow signs for the <b>LIRR</b> and check the boards for the Long Beach train. It’s direct, no transfer'],
+      notes:['Oyster Bar → take the <b>8:43 from Grand Central</b>, since it’s right downstairs','Rolf’s → take the <b>8:52 from Penn</b>, a direct train with no change at Jamaica','Buy Off-Peak one-ways in TrainTime before you board','At Long Beach (9:49 PM): take the East Loop / Late Night Express bus if one’s due, or a cab or rideshare home'],
+      apps:['tt'], keepNav:true}
   ]
 },
 {
